@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: medlog
+      POSTGRES_USER: medlog
+      POSTGRES_PASSWORD: medlog
+    ports: ["5432:5432"]
+    volumes:
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medlog"]
+      interval: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes:
+      - mongodata:/data/db
+
+  validation-service:
+    build: ./validation-service
+    environment:
+      POSTGRES_URL: jdbc:postgresql://postgres:5432/medlog
+      POSTGRES_USER: medlog
+      POSTGRES_PASSWORD: medlog
+      MONGO_URI: mongodb://mongo:27017/medlog
+    ports: ["8080:8080"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_started
+
+  nifi:
+    # NiFi 1.x runs over plain HTTP for local learning. NiFi 2.x needs HTTPS + login;
+    # upgrading is a good stretch exercise (see docs/roadmap.md).
+    image: apache/nifi:1.28.1
+    environment:
+      NIFI_WEB_HTTP_PORT: "8443"
+    ports: ["8443:8443"]
+    volumes:
+      - ./data:/opt/nifi/data
+    depends_on: [validation-service]
+
+volumes:
+  pgdata:
+  mongodata:

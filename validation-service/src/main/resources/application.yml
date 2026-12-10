@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/medlog}
+    username: ${POSTGRES_USER:medlog}
+    password: ${POSTGRES_PASSWORD:medlog}
+  jpa:
+    hibernate:
+      ddl-auto: none          # schema is owned by sql/init.sql, not Hibernate
+    open-in-view: false
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/medlog}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
