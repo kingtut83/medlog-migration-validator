@@ -5,7 +5,6 @@ import dev.medlog.validator.rules.RuleCatalog;
 import dev.medlog.validator.rules.RuleResult;
 import dev.medlog.validator.rules.ValidationEngine;
 import dev.medlog.validator.store.*;
-import dev.medlog.validator.store.Repositories.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
