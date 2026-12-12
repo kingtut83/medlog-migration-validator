@@ -2,6 +2,8 @@ server:
   port: 8080
 
 spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
   datasource:
     url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/medlog}
     username: ${POSTGRES_USER:medlog}

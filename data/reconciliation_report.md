@@ -4,16 +4,16 @@
 
 | Measure | Expected | Target | Difference |
 |---|---:|---:|---:|
-| records | 4,685 | 4,688 | 3 |
-| total_qty | 259,055 | 259,075 | 20 |
+| records | 4,685 | 4,685 | 0 |
+| total_qty | 259,055 | 259,055 | 0 |
 | extended_value | 11,282,899.0 | 11,282,899.0 | 0.0 |
 
 ## 2. Validator accuracy (rejections vs. injected defects)
 
-- Defective rows correctly rejected (TP): **312**
-- Defective rows that leaked into target (FN): **3**
+- Defective rows correctly rejected (TP): **315**
+- Defective rows that leaked into target (FN): **0**
 - Clean rows wrongly rejected (FP): **0**
-- Precision: **1.000**  |  Recall: **0.990**
+- Precision: **1.000**  |  Recall: **1.000**
 
 | Defect type | Injected | Leaked |
 |---|---:|---:|
@@ -25,11 +25,11 @@
 | missing_desc | 38 | 0 |
 | negative_qty | 35 | 0 |
 | nonnumeric_qty | 36 | 0 |
-| zero_price | 30 | 3 |
+| zero_price | 30 | 0 |
 
 ## 3. Distribution checks
 
-- Unit price, two-sample Kolmogorov-Smirnov: D = 0.0026, p = 1.0000
+- Unit price, two-sample Kolmogorov-Smirnov: D = 0.0025, p = 1.0000
 - Unit-of-issue mix, chi-square: chi2 = 0.05, dof = 5, p = 1.0000
 - A small p-value (< 0.05) means the loaded data's shape differs from the source, i.e. rejections are not random and may bias downstream reporting.
 
