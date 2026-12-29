@@ -27,6 +27,7 @@ services:
       POSTGRES_USER: medlog
       POSTGRES_PASSWORD: medlog
       MONGO_URI: mongodb://mongo:27017/medlog
+      LOGGING_LEVEL_ORG_SPRINGFRAMEWORK_WEB: DEBUG
     ports: ["8080:8080"]
     depends_on:
       postgres:
