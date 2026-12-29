@@ -1,5 +1,5 @@
 # MedLog Migration Validator
-
+![CI](https://github.com/kingtut83/medlog-migration-validator/actions/workflows/ci.yml/badge.svg)
 A small, end-to-end **legacy data migration and validation pipeline** for a simulated
 medical logistics inventory. It shows how to move untyped legacy records into a modern
 schema without losing track of anything: every record is either loaded clean or
