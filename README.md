@@ -111,6 +111,10 @@ curl -X POST http://localhost:8080/api/validate/batch \
 2. **Did the validator catch the bad data?** Precision and recall against the answer key, broken out by defect type.
 3. **Did rejecting rows bias the data?** Two-sample Kolmogorov-Smirnov on unit price; chi-square on unit-of-issue mix.
 4. **Is one site's data worse than the rest?** Chi-square test of independence on defect rate by DODAAC.
+5. **What did the rules miss?** The generator also plants realistic defects no rule covers
+   (dropped decimal points, extra zeros, future dates, wrong supply class, wrong site).
+   Robust z-score and consistency checks on the loaded data find about 77% of them with
+   no false flags; the rest need reference data or SME review.
 
 Latest output: [`data/reconciliation_report.md`](data/reconciliation_report.md).
 
